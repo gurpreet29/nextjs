@@ -1,0 +1,128 @@
+.story.section{
+  padding:64px 0 0;
+  background:#fff;
+  color:#6b6b6b;
+  font:16px/24px Inter,Arial,sans-serif;
+}
+.story-grid{
+  box-sizing:border-box;
+  width:min(1140px,calc(100% - 48px));
+  margin:0 auto;
+  position:relative;
+  left:calc((100vw - 100%)/2);
+  padding:0 12px;
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  align-items:start;
+  gap:24px;
+}
+.story-images{
+  position:relative;
+  width:100%;
+  height:684px;
+  margin-bottom:30px;
+}
+.story-images::before{
+  content:"";
+  position:absolute;
+  z-index:1;
+  left:-30px;
+  top:30px;
+  width:100%;
+  height:calc(100% - 30px);
+  border:1px solid #f0e3d8;
+  pointer-events:none;
+}
+.story-main{
+  display:block;
+  width:100%;
+  height:calc(100% - 30px);
+  object-fit:cover;
+  object-position:center;
+}
+.story-copy{min-width:0;padding-left:112px}
+.story-heading{margin-bottom:32px}
+.story-eyebrow{
+  margin:0 0 6px;
+  color:#b8962e;
+  font:400 14px/20px Inter,Arial,sans-serif;
+}
+.story-heading h2{
+  margin:0;
+  color:#2c2c2c;
+  font:600 36px/45px 'Playfair Display',Georgia,serif;
+  letter-spacing:0;
+}
+.story-band{
+  position:relative;
+  z-index:2;
+  display:flex;
+  flex-wrap:nowrap;
+  justify-content:flex-start;
+  width:min(163%,872px);
+  min-height:296px;
+  margin:0 0 32px -63%;
+  background:#fafafa;
+}
+.story-band-copy{box-sizing:border-box;flex:0 0 calc(100% - 224px);width:calc(100% - 224px);min-width:0;padding:48px 10% 48px 48px}
+.story-band-copy p{margin:0 0 32px;color:#6b6b6b;font:400 16px/24px Inter,Arial,sans-serif}
+.story-band-copy p span{color:#b8962e}
+.story-link{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  color:#2c2c2c;
+  font:500 16px/24px Inter,Arial,sans-serif;
+}
+.story-link::after{content:"";width:0;height:1px;margin-top:12px;background:currentColor;transition:width .3s}
+.story-link:hover{color:#b8962e}
+.story-link:hover::after{width:20px}
+.story-detail{flex:0 0 224px;width:224px;min-height:270px}
+.story-detail img{display:block;width:100%;height:100%;min-height:270px;object-fit:cover}
+.story .story-promises{display:flex;flex-direction:column;gap:32px;margin:0;padding:0;border:0}
+.story-promises>.story-promise{display:flex;grid-template-columns:none;align-items:center;gap:24px;min-height:88px}
+.story-promise-icon{
+  flex:0 0 88px;
+  width:88px;
+  height:88px;
+  padding:19px;
+  display:grid;
+  place-items:center;
+  background:#fafafa;
+}
+.story-promise-icon img{display:block;width:100%;height:100%;object-fit:contain}
+.story .story-promises>.story-promise>div{display:flex;flex-direction:column;justify-content:center;grid-template-columns:none}
+.story-promise strong{margin:0 0 6px;color:#2c2c2c;font:500 22px/30px 'Playfair Display',Georgia,serif}
+.story-promise small{color:#6b6b6b;font:400 16px/24px Inter,Arial,sans-serif}
+@media(max-width:1199px){
+  .story-grid{gap:30px}
+  .story-copy{padding-left:0}
+  .story-images::before{left:-16px;top:16px}
+  .story-band{width:min(140%,872px);margin-left:-40%;margin-bottom:24px}
+  .story-promises{gap:24px}
+  .story-band-copy{padding:24px 15px}
+  .story-band-copy p{margin-bottom:20px}
+}
+@media(max-width:991px){
+  .story-grid{grid-template-columns:1fr}
+  .story-images{height:auto;aspect-ratio:546/654;margin-bottom:0}
+  .story-main{height:100%}
+  .story-images::before{left:16px;top:16px;width:calc(100% - 32px);height:calc(100% - 32px)}
+  .story-heading{margin-bottom:24px}
+  .story-band{width:100%;margin-left:0}
+}
+@media(max-width:767px){
+  .story.section{padding-top:56px}
+  .story-grid{width:calc(100% - 36px);padding:0}
+  .story-band{flex-direction:column}
+  .story-band-copy{padding:24px}
+  .story-detail{width:100%;height:240px;min-height:240px;flex-basis:240px}
+  .story-detail img{height:240px;min-height:240px}
+  .story-heading h2{font-size:32px;line-height:1.25}
+}
+@media(max-width:575px){
+  .story-promise{gap:16px}
+  .story-promise-icon{flex-basis:72px;width:72px;height:72px;padding:16px}
+  .story-promise strong{font-size:19px;line-height:26px}
+  .story-promise small{font-size:14px;line-height:22px}
+}

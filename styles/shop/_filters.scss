@@ -1,0 +1,203 @@
+@use "../variables.scss" as *;
+
+body {
+  &.filters-open {
+    .shop-page {
+      .filter-overlay {
+        opacity: 1;
+        visibility: visible;
+      }
+
+      .filter-drawer {
+        transform: translateX(0);
+      }
+    }
+  }
+}
+
+.shop-page {
+  .filter-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.4);
+    opacity: 0;
+    visibility: hidden;
+    z-index: 30;
+    transition: 0.25s;
+  }
+
+  .filter-drawer {
+    position: fixed;
+    z-index: 31;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: min(380px, 92vw);
+    background: $white;
+    transform: translateX(-102%);
+    transition: transform 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    color: #747474;
+    box-shadow: 4px 0 24px rgba(0, 0, 0, 0.06);
+  }
+
+  .drawer-heading {
+    height: 89px;
+    flex: 0 0 89px;
+    border-bottom: 1px solid $grey-300;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 25px;
+
+    h2 {
+      margin: 0;
+      color: #292929;
+      font:
+        600 22px "Playfair Display",
+        Georgia,
+        serif;
+    }
+  }
+
+  .filter-close {
+    border: 0;
+    background: transparent;
+    font:
+      24px Inter,
+      sans-serif;
+    color: $graphite;
+    cursor: pointer;
+  }
+
+  .filter-content {
+    overflow: auto;
+    padding: 29px 25px 42px;
+  }
+
+  .filter-group {
+    border-bottom: 1px solid $grey-200;
+    padding-bottom: 27px;
+    margin-bottom: 29px;
+
+    h3 {
+      font:
+        600 20px/1.35 "Playfair Display",
+        Georgia,
+        serif;
+      color: $graphite;
+      margin: 0 0 17px;
+    }
+
+    > label {
+      min-height: 31px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font:
+        15px Inter,
+        sans-serif;
+      cursor: pointer;
+    }
+
+    input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      margin: 0;
+      accent-color: $gold-deep;
+      cursor: pointer;
+      flex: 0 0 16px;
+    }
+
+    label small {
+      font-size: 14px;
+      color: $grey-600;
+    }
+  }
+
+  .range-values {
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+    margin-bottom: 7px;
+  }
+
+  .range-inputs {
+    display: grid;
+    gap: 6px;
+
+    input {
+      width: 100%;
+      height: 16px;
+      accent-color: $gold-deep;
+    }
+  }
+
+  .apply-filters {
+    margin-top: 13px;
+    border: 0;
+    background: $dark;
+    color: $white;
+    padding: 9px 18px;
+    font:
+      13px Inter,
+      sans-serif;
+    cursor: pointer;
+  }
+
+  .color-dot {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border: 1px solid #ccc;
+    border-radius: 50%;
+    vertical-align: -1px;
+    margin-right: 8px;
+
+    &.black {
+      background: #252525;
+    }
+    &.blue {
+      background: #406b9e;
+    }
+    &.brown {
+      background: #806247;
+    }
+    &.green {
+      background: #59704f;
+    }
+    &.white {
+      background: $white;
+    }
+    &.yellow {
+      background: #d5bd44;
+    }
+    &.purple {
+      background: #8c6a9e;
+    }
+  }
+
+  .rating-stars {
+    color: $gold-olive;
+    letter-spacing: 1px;
+    font-size: 14px;
+    margin-right: 6px;
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .toast {
+    z-index: 40;
+  }
+}

@@ -1,0 +1,93 @@
+﻿@use "../variables.scss" as *;
+
+.shop-page {
+  .shop-newsletter {
+    width: min(1116px, calc(100% - 48px));
+    min-height: 192px;
+    margin: 10px auto 0;
+    background: #53443c url("/images/shop/newsletter_bg_1.jpg") center 47% / cover
+    no-repeat;
+    color: $white;
+    position: relative;
+
+    &:before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, $soft-dark, $soft-dark-2);
+    }
+  }
+
+  .shop-newsletter-inner {
+    position: relative;
+    z-index: 1;
+    min-height: 192px;
+    padding: 28px 40px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+  }
+
+  .newsletter-head {
+    .eyebrow {
+      color: $gold-warm;
+      margin: 0 0 8px;
+    }
+
+    h2 {
+      color: $white;
+      font:
+        600 27px/1.2 "Playfair Display",
+        Georgia,
+        serif;
+      margin: 0;
+    }
+  }
+
+  .shop-newsletter form {
+    > p {
+      font-size: 14px;
+      line-height: 1.65;
+      margin: 0 0 11px;
+      color: $white;
+    }
+
+    small {
+      display: block;
+      font-size: 12px;
+      color: #f5f1ee;
+      margin-top: 9px;
+    }
+  }
+
+  .shop-email-row {
+    height: 40px;
+    display: flex;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.65);
+
+    input {
+      width: 100%;
+      border: 0;
+      outline: 0;
+      background: transparent;
+      color: $white;
+      font:
+        14px Inter,
+        sans-serif;
+
+      &::placeholder {
+        color: #f4f0ed;
+      }
+    }
+
+    button {
+      width: 42px;
+      color: $white;
+      background: transparent;
+      border: 0;
+      font-size: 24px;
+      cursor: pointer;
+    }
+  }
+}

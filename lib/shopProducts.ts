@@ -1,0 +1,210 @@
+export type ShopProduct = {
+  name: string;
+  image: string;
+  gallery?: string[];
+  price: number;
+  badge: string;
+  sale?: string;
+  category: string;
+  material: string;
+  color: string;
+  rating: number;
+  popularity: number;
+  stock?: boolean;
+};
+
+export const products: ShopProduct[] = [
+  {
+    name: "Earring",
+    image: "product-img-3.png",
+    gallery: [
+      "/images/shop/product-img-3.png",
+      "/images/product-img-1.png",
+      "/images/product-img-7.png",
+    ],
+    price: 125,
+    badge: "New",
+    category: "Earrings",
+    material: "Yellow Gold",
+    color: "Yellow",
+    rating: 5,
+    popularity: 94,
+  },
+  {
+    name: "Necklace",
+    image: "product-img-4.png",
+    price: 90,
+    badge: "New",
+    category: "Necklaces",
+    material: "Yellow Gold",
+    color: "Yellow",
+    rating: 5,
+    popularity: 89,
+  },
+  {
+    name: "Ring",
+    image: "product-img-9.png",
+    price: 99,
+    badge: "New",
+    category: "Rings",
+    material: "Rose Gold",
+    color: "Purple",
+    rating: 5,
+    popularity: 96,
+  },
+  {
+    name: "Arm Cuff",
+    image: "product-img-1.png",
+    price: 75,
+    badge: "New",
+    category: "Bracelets",
+    material: "Yellow Gold",
+    color: "Yellow",
+    rating: 5,
+    popularity: 82,
+  },
+  {
+    name: "Solis Disc Necklace",
+    image: "product-img-10.png",
+    price: 128,
+    badge: "New",
+    category: "Necklaces",
+    material: "Yellow Gold",
+    color: "Yellow",
+    rating: 5,
+    popularity: 91,
+  },
+  {
+    name: "Tidal Wave Earrings",
+    image: "product-img-11.png",
+    price: 89,
+    badge: "New",
+    sale: "-10%",
+    category: "Earrings",
+    material: "Yellow Gold",
+    color: "Yellow",
+    rating: 5,
+    popularity: 88,
+  },
+  {
+    name: "Silhouette Ring",
+    image: "product-img-12.png",
+    price: 120,
+    badge: "Sale",
+    category: "Rings",
+    material: "Yellow Gold",
+    color: "Yellow",
+    rating: 5,
+    popularity: 85,
+  },
+  {
+    name: "Luna Chain Bracelet",
+    image: "product-img-13.png",
+    price: 65,
+    badge: "Sold Out",
+    category: "Bracelets",
+    material: "Yellow Gold",
+    color: "Yellow",
+    rating: 5,
+    popularity: 78,
+    stock: false,
+  },
+  {
+    name: "Naked Arc Cuff",
+    image: "product-img-14.png",
+    price: 25,
+    badge: "New",
+    category: "Bracelets",
+    material: "Yellow Gold",
+    color: "Yellow",
+    rating: 5,
+    popularity: 74,
+  },
+  {
+    name: "Dew Drop Threaders",
+    image: "product-img-15.png",
+    price: 18,
+    badge: "New",
+    category: "Earrings",
+    material: "Sterling Silver",
+    color: "White",
+    rating: 5,
+    popularity: 83,
+  },
+  {
+    name: "Float Chain",
+    image: "product-img-16.png",
+    price: 55,
+    badge: "New",
+    category: "Necklaces",
+    material: "Yellow Gold",
+    color: "Yellow",
+    rating: 5,
+    popularity: 80,
+  },
+  {
+    name: "Stacking Ring",
+    image: "product-img-17.png",
+    price: 45,
+    badge: "New",
+    category: "Rings",
+    material: "Yellow Gold",
+    color: "Yellow",
+    rating: 5,
+    popularity: 93,
+  },
+  {
+    name: "The Celeste Solitaire Ring",
+    image: "product-img-2.png",
+    price: 2450,
+    badge: "New",
+    sale: "10%",
+    category: "Rings",
+    material: "Platinum",
+    color: "White",
+    rating: 5,
+    popularity: 99,
+  },
+  {
+    name: "Rose Halo Crown Earring",
+    image: "product-img-18.png",
+    price: 3890,
+    badge: "Sold Out",
+    category: "Earrings",
+    material: "Rose Gold",
+    color: "Yellow",
+    rating: 5,
+    popularity: 71,
+    stock: false,
+  },
+  {
+    name: "Oval Signature NosePin",
+    image: "product-img-19.png",
+    price: 1099,
+    badge: "Sale",
+    sale: "-15%",
+    category: "Accessories",
+    material: "Yellow Gold",
+    color: "Yellow",
+    rating: 4,
+    popularity: 76,
+  },
+  {
+    name: "Emerald Art Deco Bracelet",
+    image: "product-img-20.png",
+    price: 4150,
+    badge: "New",
+    category: "Bracelets",
+    material: "Yellow Gold",
+    color: "Green",
+    rating: 5,
+    popularity: 92,
+  },
+];
+
+export function getProductSlug(name: string) {
+  return name
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+}

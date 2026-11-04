@@ -1,6 +1,8 @@
 import Head from 'next/head'
 import Image from 'next/image'
 import { useEffect, useRef, useState, type FormEvent } from 'react'
+import ShopFooter from '../components/ShopFooter'
+import ShopHeader from '../components/ShopHeader'
 
 type Product = {
   name: string
@@ -12,19 +14,19 @@ type Product = {
 }
 
 const featuredProducts: Product[] = [
-  { name: 'The Solitaire Ring', image: 'product-img-44.png', hoverImage: 'product-img-1.1.png', price: '$580', label: 'New', reviews: 18 },
-  { name: 'Aria Diamond Earrings', image: 'product-img-45.png', hoverImage: 'product-img-2.1.png', price: '$790', label: 'New', reviews: 12 },
-  { name: 'Pendant Necklace', image: 'product-img-46.png', hoverImage: 'product-img-3.1.png', price: '$800', label: 'Bestseller', reviews: 24 },
-  { name: 'Serpent Gold Bracelet', image: 'product-img-35.png', hoverImage: 'product-img-4.1.png', price: '$699', label: 'New', reviews: 9 },
+  { name: 'The Solitaire Ring', image: 'product-img-44.png', hoverImage: 'product-img-1.1.png', price: '₹580', label: 'New', reviews: 18 },
+  { name: 'Aria Diamond Earrings', image: 'product-img-45.png', hoverImage: 'product-img-2.1.png', price: '₹790', label: 'New', reviews: 12 },
+  { name: 'Pendant Necklace', image: 'product-img-46.png', hoverImage: 'product-img-3.1.png', price: '₹800', label: 'Bestseller', reviews: 24 },
+  { name: 'Serpent Gold Bracelet', image: 'product-img-35.png', hoverImage: 'product-img-4.1.png', price: '₹699', label: 'New', reviews: 9 },
 ]
 
 const collectionProducts: Product[] = [
-  { name: 'New Ring', image: 'product-img-8.png', price: '$580' },
-  { name: 'New Earring', image: 'product-img-7.png', price: '$790' },
-  { name: 'New Necklace', image: 'product-img-5.png', price: '$800' },
-  { name: 'New Bracelet', image: 'product-img-6.png', price: '$580' },
-  { name: 'New Nose Ring', image: 'product-img-22.png', price: '$790' },
-  { name: 'New Hair Jewelry', image: 'product-img-43.png', price: '$800' },
+  { name: 'New Ring', image: 'product-img-8.png', price: '₹580', label: 'New' },
+  { name: 'New Earring', image: 'product-img-7.png', price: '₹790', label: 'New' },
+  { name: 'New Necklace', image: 'product-img-5.png', price: '₹800', label: 'New' },
+  { name: 'New Bracelet', image: 'product-img-43.png', price: '₹580', label: 'New' },
+  { name: 'New Nose Ring', image: 'product-img-6.png', price: '₹790', label: 'New' },
+  { name: 'New Hair Jewelry', image: 'product-img-22.png', price: '₹800', label: 'New' },
 ]
 
 const heroSlides = [
@@ -46,25 +48,6 @@ const heroSlides = [
     description: 'Discover handcrafted fine jewelry made with love, and radiant gemstones.',
     image: 'hero-bg-3.jpg',
   },
-]
-
-const announcements = [
-  <>Save 15% and get a free delivery purchases above $200! <a href="#featured">Shop Now!</a></>,
-  <>Free returns within 30 days on every order. <a href="#services">Learn More!</a></>,
-  <>New arrivals just landed — explore the collection. <a href="#new-collection">Discover Now!</a></>,
-]
-
-const navigation = [
-  { label: 'Home', href: '#home', links: ['Luxury Jewelry', 'Diamond Store', 'Handmade Jewelry', 'Bridal Jewelry', 'Watch Store', 'Minimal Jewelry'] },
-  { label: 'Shop', href: '/shop', links: ['List Categories', 'Standard List', 'Left Sidebar', 'Right Sidebar', 'Shop Banner', 'Shop Wide List', 'Infinite Scrolling', 'List View', 'Two Columns', 'Three Columns', 'Four Columns', 'My Account', 'Cart', 'Checkout', 'Wishlist', 'Order Tracking'] },
-  { label: 'Products', href: '#featured', links: ['Product Default', 'Group Products', 'Vertical Thumbnail', 'Horizontal Thumbnail', 'Thumbnail Gallery', 'Sticky Details', 'Video Thumbnail'] },
-  { label: 'Pages', href: '#story', links: ['About Us', 'Our Team', 'FAQ', 'Login', 'Register', 'Password Reset', 'Order State', 'Store Location', 'Privacy Policy', 'Terms & Conditions', 'Coming Soon', 'Error 404'] },
-  { label: 'Blog', href: '#journal', links: ['Blog Grid', 'Blog List', 'Blog Left Sidebar', 'Blog Right Sidebar', 'Blog Modern', 'Blog Details'] },
-]
-
-const collectionPromos = [
-  { image: 'product-img-41.jpg', eyebrow: 'Special Celebrations', title: '15% Off', alt: 'Special celebrations, 15% off' },
-  { image: 'product-img-42.jpg', eyebrow: 'New Jewelry', title: 'Wedding Collection', alt: 'Wedding collection' },
 ]
 
 const categories = [
@@ -267,12 +250,7 @@ function ProductCard({
 export default function Home() {
   const [cartCount, setCartCount] = useState(0)
   const [wishlistCount, setWishlistCount] = useState(0)
-  const [menuOpen, setMenuOpen] = useState(false)
-  const [openNavigation, setOpenNavigation] = useState<string | null>(null)
-  const [searchOpen, setSearchOpen] = useState(false)
-  const [searchQuery, setSearchQuery] = useState('')
   const [activeSlide, setActiveSlide] = useState(0)
-  const [announcementIndex, setAnnouncementIndex] = useState(0)
   const [quickViewProduct, setQuickViewProduct] = useState<Product | null>(null)
   const [newsletterStatus, setNewsletterStatus] = useState(
     'No spam, only stories that shine.'
@@ -285,13 +263,8 @@ export default function Home() {
     const heroTimer = window.setInterval(() => {
       setActiveSlide((current) => (current + 1) % heroSlides.length)
     }, 7000)
-    const announcementTimer = window.setInterval(() => {
-      setAnnouncementIndex((current) => (current + 1) % announcements.length)
-    }, 5000)
-
     return () => {
       window.clearInterval(heroTimer)
-      window.clearInterval(announcementTimer)
     }
   }, [])
 
@@ -344,13 +317,11 @@ export default function Home() {
     notify(change > 0 ? 'Saved to your wishlist' : 'Removed from your wishlist')
   }
 
-  function search(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault()
-    const query = searchQuery.trim()
-    if (!query) return
-    notify(`Showing pieces for “${query}”`)
+  function search(query: string) {
+    const trimmedQuery = query.trim()
+    if (!trimmedQuery) return
+    notify(`Showing pieces for “${trimmedQuery}”`)
     document.getElementById('featured')?.scrollIntoView({ behavior: 'smooth' })
-    setSearchOpen(false)
   }
 
   function subscribe(event: FormEvent<HTMLFormElement>) {
@@ -370,127 +341,12 @@ export default function Home() {
         <meta name="theme-color" content="#f8f6f1" />
       </Head>
 
-      <div className="header-topbar">
-        <div className="social">
-          <a href="#instagram" aria-label="Facebook">f</a>
-          <a href="#instagram" aria-label="LinkedIn">in</a>
-          <a href="#instagram" aria-label="Instagram">◎</a>
-        </div>
-        <div className="announcement-slider" aria-live="polite">
-          {announcements.map((announcement, index) => (
-            <span
-              className={`announcement-message${index === announcementIndex ? ' is-active' : ''}`}
-              key={index}
-            >
-              {announcement}
-            </span>
-          ))}
-        </div>
-        <div className="utility-links">
-          <a href="#footer">♧&nbsp; Order Tracking</a>
-          <a href="#footer">⌖&nbsp; Store Location</a>
-          <button className="language" type="button">English&nbsp;⌄</button>
-        </div>
-      </div>
-      <header className="header">
-        <div className="header-inner">
-          <button
-            className="icon-button menu-toggle"
-            type="button"
-            aria-label={menuOpen ? 'Close menu' : 'Open menu'}
-            aria-expanded={menuOpen}
-            onClick={() => setMenuOpen((open) => !open)}
-          >
-            <span />
-            <span />
-          </button>
-          <a href="#home" className="brand" aria-label="Jewlfy home">
-            <Image src="/images/logo.svg" alt="Jewlfy" width={150} height={42} />
-          </a>
-          <nav
-            className={`main-nav${menuOpen ? ' open' : ''}`}
-            aria-label="Main navigation"
-          >
-            {navigation.map((item) => (
-              <div
-                className={`nav-item${openNavigation === item.label ? ' open' : ''}`}
-                key={item.label}
-              >
-                <a
-                  className={item.label === 'Home' ? 'active' : undefined}
-                  href={item.href}
-                  onClick={() => {
-                    setMenuOpen(false)
-                    setOpenNavigation(null)
-                  }}
-                >
-                  {item.label}
-                </a>
-                <button
-                  className="submenu-toggle"
-                  type="button"
-                  aria-label={`Open ${item.label} menu`}
-                  aria-expanded={openNavigation === item.label}
-                  onClick={() => setOpenNavigation((current) => current === item.label ? null : item.label)}
-                >
-                  ⌄
-                </button>
-                <div className="nav-dropdown">
-                  {item.links.map((link) => (
-                    <a
-                      href={item.href}
-                      key={link}
-                      onClick={() => {
-                        setMenuOpen(false)
-                        setOpenNavigation(null)
-                      }}
-                    >
-                      {link}
-                    </a>
-                  ))}
-                </div>
-              </div>
-            ))}
-            <div className="nav-item nav-contact">
-              <a href="#footer" onClick={() => setMenuOpen(false)}>Contact Us</a>
-            </div>
-          </nav>
-          <div className="header-actions">
-            <button
-              className="icon-button search-toggle"
-              type="button"
-              aria-label={searchOpen ? 'Close search' : 'Search'}
-              aria-expanded={searchOpen}
-              onClick={() => setSearchOpen((open) => !open)}
-            >
-              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" /><path d="m16 16 5 5" /></svg>
-            </button>
-            <a className="icon-button wishlist-trigger" href="#featured" aria-label={`Wishlist, ${wishlistCount} items`}>
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 8.8c0 5.2-8.8 11-8.8 11s-8.8-5.8-8.8-11a4.6 4.6 0 0 1 8.8-1.9 4.6 4.6 0 0 1 8.8 1.9Z" /></svg>
-              <i className="count wish-count">{wishlistCount}</i>
-            </a>
-            <a className="icon-button cart-trigger" href="#featured" aria-label={`Shopping bag, ${cartCount} items`}>
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 11.2a2 2 0 0 0 2 1.6h8.7a2 2 0 0 0 1.9-1.5L22 8H6" /><circle cx="10" cy="21" r="1" /><circle cx="18" cy="21" r="1" /></svg>
-              <i className="count cart-count">{cartCount}</i>
-            </a>
-          </div>
-        </div>
-        {searchOpen && (
-          <div className="search-panel open">
-            <form onSubmit={search}>
-              <input
-                autoFocus
-                type="search"
-                placeholder="Search jewelry…"
-                aria-label="Search jewelry"
-                value={searchQuery}
-                onChange={(event) => setSearchQuery(event.target.value)}
-              />
-              <button type="submit">Search</button>
-            </form>
-          </div>
-        )}
-      </header>
+      <ShopHeader
+        activePage="home"
+        cartCount={cartCount}
+        wishlistCount={wishlistCount}
+        onSearch={search}
+      />
 
       <main>
         <section className="hero" id="home" aria-label="New collection">
@@ -517,8 +373,8 @@ export default function Home() {
                 </div>
                 <div className="hero-products">
                   {[
-                    { name: 'Diamond Earring', image: 'hero-product-1.png', price: '$289.00' },
-                    { name: 'Diamond Ring', image: 'hero-product-2.png', price: '$169.00' },
+                    { name: 'Diamond Earring', image: 'hero-product-1.png', price: '₹289.00' },
+                    { name: 'Diamond Ring', image: 'hero-product-2.png', price: '₹169.00' },
                   ].map((product) => (
                     <article className="hero-product" key={product.name}>
                       <a className="hero-product-link" href="#featured">
@@ -559,7 +415,7 @@ export default function Home() {
         </section>
 
         <section className="story section" id="story">
-          <div className="story-grid">
+          <div className="story-grid container">
             <div className="story-images">
               <Image
                 className="story-main"
@@ -598,14 +454,18 @@ export default function Home() {
               </div>
               <div className="story-promises">
                 <div className="story-promise">
-                  <span className="story-promise-icon" aria-hidden="true">✳</span>
+                  <span className="story-promise-icon" aria-hidden="true">
+                    <Image src="/images/story/ethically-sourced.svg" alt="" width={50} height={50} />
+                  </span>
                   <div>
                     <strong>Ethically Sourced</strong>
                     <small>100% recycled gold &amp; certified gems</small>
                   </div>
                 </div>
                 <div className="story-promise">
-                  <span className="story-promise-icon" aria-hidden="true">◇</span>
+                  <span className="story-promise-icon" aria-hidden="true">
+                    <Image src="/images/story/lifetime-warranty.svg" alt="" width={50} height={50} />
+                  </span>
                   <div>
                     <strong>Lifetime Warranty</strong>
                     <small>Free resizing &amp; care support</small>
@@ -655,23 +515,9 @@ export default function Home() {
               <div><h2>New Collection</h2></div>
             </div>
             <div className="collection-grid">
-              {collectionProducts.slice(0, 3).map((product) => (
+              {collectionProducts.map((product) => (
                 <article className="collection-tile" key={product.name}>
-                  <Image src={`/images/${product.image}`} alt={product.name} width={640} height={820} />
-                  <h3>{product.name}</h3>
-                  <b>{product.price}</b>
-                </article>
-              ))}
-              {collectionPromos.map((promo) => (
-                <a className="collection-tile collection-promo" href="#featured" key={promo.title}>
-                  <Image src={`/images/${promo.image}`} alt={promo.alt} width={640} height={820} />
-                  <span>{promo.eyebrow}</span>
-                  <b>{promo.title}</b>
-                  <i>Shop Now</i>
-                </a>
-              ))}
-              {collectionProducts.slice(3).map((product) => (
-                <article className="collection-tile" key={product.name}>
+                  {product.label && <span className="collection-badge">{product.label}</span>}
                   <Image src={`/images/${product.image}`} alt={product.name} width={640} height={820} />
                   <h3>{product.name}</h3>
                   <b>{product.price}</b>
@@ -747,8 +593,8 @@ export default function Home() {
                 <div><span>Limited time edit</span><h3>A little more<br />to love.</h3><b>Up to 25% off ↗</b></div>
               </a>
               {[
-                { name: 'The Solitaire Bracelet', image: 'product-img-47.png', price: '$580' },
-                { name: 'Aria Diamond Earrings', image: 'product-img-48.png', price: '$790' },
+                { name: 'The Solitaire Bracelet', image: 'product-img-47.png', price: '₹580' },
+                { name: 'Aria Diamond Earrings', image: 'product-img-48.png', price: '₹790' },
               ].map((product) => (
                 <ProductCard
                   key={product.name}
@@ -798,7 +644,7 @@ export default function Home() {
 
         <section className="service-strip" id="services">
           <div className="container service-grid">
-            <div><Image src="/images/services/free-shipping.svg" alt="" width={50} height={50} /><p><b>Free Shipping</b><small>On all orders over $200</small></p></div>
+            <div><Image src="/images/services/free-shipping.svg" alt="" width={50} height={50} /><p><b>Free Shipping</b><small>On all orders over ₹200</small></p></div>
             <div><Image src="/images/services/secure-payment.svg" alt="" width={50} height={50} /><p><b>Secure Payment</b><small>100% secure payment</small></p></div>
             <div><Image src="/images/services/easy-return.svg" alt="" width={50} height={50} /><p><b>Easy Return</b><small>30 days return policy</small></p></div>
             <div><Image src="/images/services/certified-jewelry.svg" alt="" width={50} height={50} /><p><b>Certified Jewelry</b><small>Authenticity certificate</small></p></div>
@@ -806,29 +652,7 @@ export default function Home() {
         </section>
       </main>
 
-      <footer id="footer">
-        <div className="container footer-main">
-          <div className="footer-brand">
-            <a href="#home"><Image src="/images/logo2.svg" alt="Jewlfy" width={150} height={42} /></a>
-            <p>Heirloom-quality jewelry crafted with intention. Each gem tells a story, each setting is a promise.</p>
-            <div className="social footer-social"><a href="#instagram">ig</a><a href="#instagram">p</a><a href="#instagram">f</a></div>
-          </div>
-          <div>
-            <h3>Join Us</h3>
-            <a href="#featured">New Arrivals</a><a href="#featured">Bestsellers</a><a href="#featured">Engagement Rings</a><a href="#featured">Necklaces &amp; Pendants</a><a href="#featured">Earrings</a><a href="#featured">Gift Cards</a>
-          </div>
-          <div>
-            <h3>About</h3>
-            <a href="#story">About Us</a><a href="#footer">FAQ</a><a href="#footer">Our Producers</a><a href="#footer">Store Location</a><a href="#footer">Terms &amp; Conditions</a><a href="#footer">Privacy Policy</a>
-          </div>
-          <div>
-            <h3>Contact Us</h3>
-            <p>Address: 2525 Jefferson Street<br />Portsmouth, VA 66707</p>
-            <a href="tel:+15554548899">Phone: +1 555 454 8899</a>
-            <a href="mailto:info@jewlfy.com">Email: info@jewlfy.com</a>
-            <p>Opening: Mon - Sat 9:00 AM - 8:00 PM</p>
-          </div>
-        </div>
+      <ShopFooter>
         <div className="instagram-row" id="instagram">
           <div className="container insta-label"><span className="eyebrow">Exclusive Insider</span><b>Jewlfy Moments</b></div>
           <div className="insta-images">
@@ -837,12 +661,7 @@ export default function Home() {
             ))}
           </div>
         </div>
-        <div className="container footer-bottom">
-          <span>© 2026 Jewlfy. All rights reserved by Laralink.</span>
-          <span />
-          <Image src="/images/shop/payment_logo.png" alt="Accepted payment methods" width={180} height={36} />
-        </div>
-      </footer>
+      </ShopFooter>
 
       <dialog
         className="product-modal"

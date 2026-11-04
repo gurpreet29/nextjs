@@ -1,0 +1,136 @@
+@use "../variables.scss" as *;
+
+.shop-footer {
+  margin-top: 0;
+  background: $charcoal;
+  color: $grey-400;
+  font:
+    16px/1.55 Inter,
+    Arial,
+    sans-serif;
+}
+
+.shop-footer-grid {
+  padding: 64px 0 58px;
+  display: grid;
+  grid-template-columns: 1.15fr 0.9fr 0.9fr 1.1fr;
+  gap: 7%;
+
+  h3 {
+    font:
+      600 22px/1.3 "Playfair Display",
+      Georgia,
+      serif;
+    color: $white;
+    margin: 0 0 22px;
+  }
+
+  > div:not(.footer-about) {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 9px;
+  }
+
+  a {
+    color: $grey-400;
+
+    &:hover {
+      color: $gold-warm;
+    }
+  }
+
+  > div > p {
+    margin: 0;
+    line-height: 1.5;
+
+    b {
+      color: $grey-100;
+      font-weight: 600;
+    }
+  }
+}
+
+.footer-about {
+  > a img {
+    width: 100px;
+    height: 54px;
+    object-fit: contain;
+    object-position: left center;
+  }
+
+  p {
+    max-width: 265px;
+    margin: 17px 0 13px;
+    line-height: 1.55;
+  }
+
+  h3 {
+    margin: 0 0 12px;
+  }
+}
+
+.footer-social {
+  display: flex;
+  gap: 12px;
+
+  a {
+    width: 37px;
+    height: 37px;
+    border-radius: 50%;
+    background: $dark;
+    color: $grey-400;
+    display: grid;
+    place-items: center;
+    font-size: 13px;
+    font-weight: 600;
+  }
+}
+
+.shop-footer-bottom {
+  border-top: 1px solid #343434;
+
+  .shop-container {
+    min-height: 86px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 14px;
+  }
+
+  a {
+    color: #cfad36;
+  }
+
+  img {
+    width: 310px;
+    height: auto;
+    max-height: 45px;
+    object-fit: contain;
+    object-position: right center;
+  }
+}
+
+.shop-scroll-top {
+  position: fixed;
+  z-index: 10;
+  right: 20px;
+  bottom: 20px;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  border: 0;
+  background: #ceb137;
+  color: $white;
+  font-size: 25px;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.13);
+  opacity: 0;
+  pointer-events: none;
+  transition: 0.2s;
+
+  &.visible {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}

@@ -1,0 +1,248 @@
+﻿@use "../variables.scss" as *;
+
+.shop-page {
+  .shop-main {
+    padding: 64px 0 30px;
+  }
+
+  .shop-toolbar {
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 29px;
+  }
+
+  .shop-tools-left {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+  }
+
+  .filters-trigger {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border: 0;
+    background: none;
+    color: #343434;
+    padding: 5px 0;
+    cursor: pointer;
+    font:
+      500 16px Inter,
+      sans-serif;
+
+    svg {
+      width: 16px;
+      height: 16px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.6;
+    }
+  }
+
+  .result-count {
+    font-size: 16px;
+    color: $grey-600;
+  }
+
+  .sort-control {
+    height: 40px;
+    width: 220px;
+    background: $grey-050;
+    position: relative;
+    display: block;
+
+    select {
+      appearance: none;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      background: transparent;
+      padding: 0 38px 0 12px;
+      color: #6b6b6b;
+      font:
+        16px Inter,
+        sans-serif;
+      cursor: pointer;
+      outline-color: $gold-soft;
+    }
+
+    > span:last-child {
+      position: absolute;
+      right: 12px;
+      top: 7px;
+      color: $graphite;
+      font-size: 18px;
+      pointer-events: none;
+    }
+  }
+
+  .shop-product-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    column-gap: 24px;
+    row-gap: 40px;
+  }
+
+  .shop-product-card {
+    min-width: 0;
+    text-align: center;
+    position: relative;
+
+    &:hover .shop-product-thumb img,
+    &:focus-within .shop-product-thumb img {
+      transform: scale(1.035);
+    }
+  }
+
+  .shop-product-thumb {
+    aspect-ratio: 0.895;
+    background: $grey-100;
+    position: relative;
+    overflow: hidden;
+
+    > a {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      mix-blend-mode: multiply;
+      transition: transform 0.35s ease;
+    }
+  }
+
+  .shop-badge {
+    position: absolute;
+    z-index: 1;
+    left: 12px;
+    top: 12px;
+    padding: 3px 7px;
+    color: $white;
+    background: $gold;
+    font-size: 12px;
+    line-height: 16px;
+    font-weight: 500;
+
+    &.sale {
+      background: #168747;
+      left: auto;
+      right: 12px;
+    }
+
+    &.discount {
+      left: auto;
+      right: 12px;
+      background: #cf4052;
+    }
+
+    &.sold {
+      background: #313131;
+    }
+  }
+
+  .product-actions {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    display: flex;
+    gap: 7px;
+    opacity: 0;
+    transform: translateY(6px);
+    transition: 0.2s;
+
+    button {
+      width: 40px;
+      height: 40px;
+      border: 0;
+      border-radius: 50%;
+      background: #888;
+      color: $white;
+      font-size: 17px;
+      cursor: pointer;
+
+      &:hover,
+      &.selected {
+        background: $gold;
+      }
+    }
+  }
+
+  .shop-product-card:hover .product-actions,
+  .shop-product-card:focus-within .product-actions {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .shop-product-name {
+    font:
+      500 22px/1.35 "Playfair Display",
+      Georgia,
+      serif;
+    color: $black;
+    margin: 21px 0 8px;
+
+    a:hover {
+      color: #b09336;
+    }
+  }
+
+  .shop-rating {
+    color: $gold-amber;
+    letter-spacing: 1px;
+    font:
+      17px/1.2 Inter,
+      sans-serif;
+  }
+
+  .shop-price {
+    color: $grey-900;
+    font-size: 16px;
+    line-height: 24px;
+    margin: 7px 0 0;
+
+    del {
+      color: $grey-500;
+      margin-right: 5px;
+    }
+  }
+
+  .pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    padding: 47px 0 34px;
+
+    button {
+      border: 0;
+      background: none;
+      color: #2d2d2d;
+      cursor: pointer;
+      font:
+        16px Inter,
+        sans-serif;
+      padding: 3px;
+
+      &.active {
+        color: $gold-bright;
+      }
+
+      &:disabled {
+        opacity: 0.3;
+        cursor: default;
+      }
+    }
+
+    .page-arrow {
+      font:
+        24px/1 Inter,
+        sans-serif;
+    }
+  }
+}

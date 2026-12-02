@@ -1,54 +1,513 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#ffffff" />
-  <meta name="description" content="Shop handcrafted jewelry and fine accessories at Jewlfy." />
-  <title>Shop - Jewlfy | Jewelry &amp; Accessories</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
-  <link rel="stylesheet" href="header.css" />
-  <link rel="stylesheet" href="shop.css" />
-</head>
-<body class="shop-page">
-  <div class="shop-topbar"><div class="topbar-inner"><div class="topbar-social"><a href="#footer" aria-label="Facebook">f</a><a href="#footer" aria-label="LinkedIn">in</a><a href="#footer" aria-label="Instagram">◎</a></div><div class="topbar-promo"><span class="promo-current">Save 15% and get a free delivery purchases above $200!</span><a href="#products">Shop Now!</a></div><div class="topbar-links"><a href="#footer">♧ Order Tracking</a><a href="#footer">⌖ Store Location</a><button>English <span>⌄</span></button></div></div></div>
-  <header class="header"><div class="container header-inner">
-    <button class="icon-button menu-toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
-    <a href="index.html" class="brand" aria-label="Jewlfy home"><img src="public/images/logo.svg" alt="Jewlfy" /></a>
-    <nav class="main-nav" aria-label="Main navigation">
-      <div class="nav-item"><a class="active" href="index.html">Home</a><button class="submenu-toggle" aria-label="Open Home menu" aria-expanded="false">⌄</button><div class="nav-dropdown"><a href="index.html">Luxury Jewelry</a><a href="index.html">Diamond Store</a><a href="index.html">Handmade Jewelry</a><a href="index.html">Bridal Jewelry</a><a href="index.html">Watch Store</a><a href="index.html">Minimal Jewelry</a></div></div>
-      <div class="nav-item"><a href="shop.html">Shop</a><button class="submenu-toggle" aria-label="Open Shop menu" aria-expanded="false">⌄</button><div class="nav-dropdown"><div class="menu-group"><strong>Shop Types</strong><a href="#products">List Categories</a><a href="shop.html">Standard List</a><a href="#products">Left Sidebar</a><a href="#products">Right Sidebar</a><a href="#products">Shop Banner</a><a href="#products">Shop Wide List</a><a href="#products">Infinite Scrolling</a></div><div class="menu-group"><strong>Shop Layouts</strong><a href="#products">List View</a><a href="#products">Two Columns</a><a href="#products">Three Columns</a><a href="#products">Four Columns</a><a href="#products">Five Columns</a><a href="#products">Six Columns</a></div><div class="menu-group"><strong>Shop Pages</strong><a href="#footer">My Account</a><a href="#footer">Cart</a><a href="#footer">Checkout</a><a href="#footer">Wishlist</a><a href="#footer">Order Tracking</a></div><div class="menu-promo"><strong>Special Offer<br />Seal upto 30% off</strong><a href="#products">Shop Now</a></div></div></div>
-      <div class="nav-item"><a href="index.html#featured">Products</a><button class="submenu-toggle" aria-label="Open Products menu" aria-expanded="false">⌄</button><div class="nav-dropdown"><a href="index.html#featured">Product Default</a><a href="index.html#featured">Group Products</a><a href="index.html#featured">Vertical Thumbnail</a><a href="index.html#featured">Horizontal Thumbnail</a><a href="index.html#featured">Thumbnail Gallery</a><a href="index.html#featured">Sticky Details</a><a href="index.html#featured">Video Thumbnail</a></div></div>
-      <div class="nav-item"><a href="index.html#story">Pages</a><button class="submenu-toggle" aria-label="Open Pages menu" aria-expanded="false">⌄</button><div class="nav-dropdown"><a href="index.html#story">About Us</a><a href="#footer">Our Team</a><a href="#footer">FAQ</a><a href="#footer">Login</a><a href="#footer">Register</a><a href="#footer">Password Reset</a><a href="#footer">Order State</a><a href="#footer">Store Location</a><a href="#footer">Privacy Policy</a><a href="#footer">Terms &amp; Conditions</a><a href="#footer">Coming Soon</a><a href="#footer">Error 404</a></div></div>
-      <div class="nav-item"><a href="index.html#journal">Blog</a><button class="submenu-toggle" aria-label="Open Blog menu" aria-expanded="false">⌄</button><div class="nav-dropdown"><a href="index.html#journal">Blog Grid</a><a href="index.html#journal">Blog List</a><a href="index.html#journal">Blog Left Sidebar</a><a href="index.html#journal">Blog Right Sidebar</a><a href="index.html#journal">Blog Modern</a><a href="index.html#journal">Blog Details</a></div></div>
-      <div class="nav-item nav-contact"><a href="#footer">Contact Us</a></div>
-    </nav>
-    <div class="header-actions"><button class="icon-button search-toggle" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg></button><a class="icon-button cart-trigger" href="#footer" aria-label="Cart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 11.2a2 2 0 0 0 2 1.6h8.7a2 2 0 0 0 1.9-1.5L22 8H6"/><circle cx="10" cy="21" r="1"/><circle cx="18" cy="21" r="1"/></svg><i class="count cart-count">0</i></a><button class="icon-button wishlist-trigger" aria-label="Wishlist"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 8.8c0 5.2-8.8 11-8.8 11s-8.8-5.8-8.8-11a4.6 4.6 0 0 1 8.8-1.9 4.6 4.6 0 0 1 8.8 1.9Z"/></svg><i class="count wish-count">0</i></button><a class="icon-button account-trigger" href="#footer" aria-label="My account"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4 22v-2a8 8 0 0 1 16 0v2"/></svg></a></div>
-  </div><div class="search-panel"><form id="search-form"><input type="search" placeholder="Search jewelry…" aria-label="Search jewelry" /><button>Search</button></form></div></header>
-  <main>
-    <section class="shop-page-heading"><div class="shop-container"><h1>Shop</h1><nav class="breadcrumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><a href="shop.html">Shop</a><span>/</span><span>Standard List</span></nav></div></section>
-    <section class="shop-main shop-container" id="products">
-      <div class="shop-toolbar"><div class="shop-tools-left"><button class="filters-trigger" aria-expanded="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 4h14l-5.5 6v5l-3 1v-6z"/></svg>Filters</button><span class="result-count">Showing 1–16 of 64 results</span></div><label class="sort-control"><span class="sr-only">Sort products</span><select id="sort-products"><option value="default">Default Sorting</option><option value="popular">Sort by popularity</option><option value="rating">Sort by average rating</option><option value="latest">Sort by latest</option><option value="low">Sort by price: low to high</option><option value="high">Sort by price: high to low</option></select><span aria-hidden="true">⌄</span></label></div>
-      <div class="shop-product-grid" id="product-grid" aria-live="polite"></div>
-      <nav class="pagination" aria-label="Shop pagination"><button class="page-arrow prev-page" aria-label="Previous page">‹</button><button class="page-number active" data-page="1">01</button><button class="page-number" data-page="2">02</button><button class="page-number" data-page="3">03</button><button class="page-number" data-page="4">04</button><button class="page-arrow next-page" aria-label="Next page">›</button></nav>
-    </section>
-    <section class="shop-newsletter"><div class="shop-newsletter-inner"><div class="newsletter-head"><p class="eyebrow">A little sparkle in your inbox</p><h2>Receive 10% off<br />your first jewel</h2></div><form id="shop-newsletter-form"><p>Subscribe to the Jewlfy edit — minimal emails, private sales, and first looks at our minimal drops.</p><div class="shop-email-row"><input type="email" placeholder="Your email address" aria-label="Your email address" required /><button type="submit" aria-label="Subscribe">→</button></div><small>We respect your privacy. Unsubscribe anytime.</small></form></div></section>
-  </main>
-  <footer class="shop-footer" id="footer"><div class="shop-footer-grid shop-container"><div class="footer-about"><a href="index.html"><img src="public/images/logo2.svg" alt="Jewlfy" /></a><p>Heirloom-quality jewelry crafted with intention. Each gem tells a story, each setting is a promise.</p><h3>Join Us</h3><div class="footer-social"><a href="#footer" aria-label="Facebook">f</a><a href="#footer" aria-label="LinkedIn">in</a><a href="#footer" aria-label="Instagram">◎</a></div></div><div><h3>Discover</h3><a href="shop.html">New Arrivals</a><a href="shop.html">Bestsellers</a><a href="shop.html">Engagement Rings</a><a href="shop.html">Necklaces &amp; Pendants</a><a href="shop.html">Earrings</a><a href="shop.html">Gift Cards</a></div><div><h3>About</h3><a href="index.html#story">About Us</a><a href="#footer">FAQ</a><a href="#footer">Our Producers</a><a href="#footer">Store Location</a><a href="#footer">Terms &amp; Conditions</a><a href="#footer">Privacy Policy</a></div><div><h3>Contact Us</h3><p><b>Address:</b> 2525 Jefferson Street<br />Portsmouth, VA 66707</p><p><b>Phone:</b> <a href="tel:+15554548899">+1 555 454 8899</a></p><p><b>Email:</b> <a href="mailto:info@jewlfy.com">info@jewlfy.com</a></p><p><b>Opening:</b> Mon - Sat 9:00 AM - 8:00 PM</p></div></div><div class="shop-footer-bottom"><div class="shop-container"><span>©&nbsp; 2026 &nbsp;Jewlfy. All rights reserved by <a href="#footer">Laralink</a></span><img src="public/images/shop/payment_logo.png" alt="Accepted payment methods" /></div></div></footer>
-  <button class="shop-scroll-top" aria-label="Scroll to top">↑</button>
-  <div class="filter-overlay" aria-hidden="true"></div>
-  <aside class="filter-drawer" id="productFilterSidebar" aria-label="Product filters" aria-hidden="true"><div class="drawer-heading"><h2>Filters</h2><button class="filter-close" aria-label="Close filters">×</button></div><div class="filter-content">
-    <section class="filter-group"><h3>Category</h3><label><input type="checkbox" name="category" value="all" checked /><span>All Jewelry <small>(64)</small></span></label><label><input type="checkbox" name="category" value="Rings" /><span>Rings <small>(18)</small></span></label><label><input type="checkbox" name="category" value="Necklaces" /><span>Necklaces <small>(15)</small></span></label><label><input type="checkbox" name="category" value="Pendants" /><span>Pendants <small>(06)</small></span></label><label><input type="checkbox" name="category" value="Earrings" /><span>Earrings <small>(19)</small></span></label><label><input type="checkbox" name="category" value="Bracelets" /><span>Bracelets <small>(25)</small></span></label><label><input type="checkbox" name="category" value="Bangles" /><span>Bangles <small>(07)</small></span></label><label><input type="checkbox" name="category" value="Accessories" /><span>Accessories <small>(16)</small></span></label></section>
-    <section class="filter-group"><h3>Material</h3><label><input type="checkbox" name="material" value="Yellow Gold" /><span>Yellow Gold</span></label><label><input type="checkbox" name="material" value="Rose Gold" /><span>Rose Gold</span></label><label><input type="checkbox" name="material" value="Platinum" /><span>Platinum</span></label><label><input type="checkbox" name="material" value="Sterling Silver" /><span>Sterling Silver</span></label></section>
-    <section class="filter-group price-filter"><h3>Price Range</h3><div class="range-values"><span>$<b id="min-price-label">10</b></span><span>$<b id="max-price-label">2,000</b></span></div><div class="range-inputs"><input id="min-price" type="range" min="10" max="2000" step="10" value="10" aria-label="Minimum price" /><input id="max-price" type="range" min="10" max="2000" step="10" value="2000" aria-label="Maximum price" /></div><button class="apply-filters">Apply</button></section>
-    <section class="filter-group"><h3>Availability</h3><label><input type="checkbox" name="availability" value="in" /><span>In stock</span></label><label><input type="checkbox" name="availability" value="out" /><span>Out of stock</span></label></section>
-    <section class="filter-group"><h3>Color</h3><label><input type="checkbox" name="color" value="Black" /><span><i class="color-dot black"></i>Black</span></label><label><input type="checkbox" name="color" value="Blue" /><span><i class="color-dot blue"></i>Blue</span></label><label><input type="checkbox" name="color" value="Brown" /><span><i class="color-dot brown"></i>Brown</span></label><label><input type="checkbox" name="color" value="Green" /><span><i class="color-dot green"></i>Green</span></label><label><input type="checkbox" name="color" value="White" /><span><i class="color-dot white"></i>White</span></label><label><input type="checkbox" name="color" value="Yellow" /><span><i class="color-dot yellow"></i>Yellow</span></label><label><input type="checkbox" name="color" value="Purple" /><span><i class="color-dot purple"></i>Purple</span></label></section>
-    <section class="filter-group"><h3>Rating</h3><label><input type="checkbox" name="rating" value="5" /><span><b class="rating-stars">★★★★★</b> 5 Star</span></label><label><input type="checkbox" name="rating" value="4" /><span><b class="rating-stars">★★★★☆</b> 4 Star</span></label><label><input type="checkbox" name="rating" value="3" /><span><b class="rating-stars">★★★☆☆</b> 3 Star</span></label><label><input type="checkbox" name="rating" value="2" /><span><b class="rating-stars">★★☆☆☆</b> 2 Star</span></label><label><input type="checkbox" name="rating" value="1" /><span><b class="rating-stars">★☆☆☆☆</b> 1 Star</span></label></section>
-  </div></aside>
-  <div class="toast" role="status" aria-live="polite"></div>
-  <script src="shop.js"></script>
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta
+      name="description"
+      content="Shop handcrafted jewelry and fine accessories at Jewlfy."
+    />
+    <title>Shop - Jewlfy | Jewelry &amp; Accessories</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="sample-page/styles.css" />
+    <link rel="stylesheet" href="sample-page/header.css" />
+    <link rel="stylesheet" href="sample-page/shop.css" />
+  </head>
+  <body class="shop-page">
+    <div class="shop-topbar">
+      <div class="topbar-inner">
+        <div class="topbar-social">
+          <a href="#footer" aria-label="Facebook">f</a
+          ><a href="#footer" aria-label="LinkedIn">in</a
+          ><a href="#footer" aria-label="Instagram">◎</a>
+        </div>
+        <div class="topbar-promo">
+          <span class="promo-current"
+            >Save 15% and get a free delivery purchases above $200!</span
+          ><a href="#products">Shop Now!</a>
+        </div>
+        <div class="topbar-links">
+          <a href="#footer">♧ Order Tracking</a
+          ><a href="#footer">⌖ Store Location</a
+          ><button>English <span>⌄</span></button>
+        </div>
+      </div>
+    </div>
+    <header class="header">
+      <div class="container header-inner">
+        <button
+          class="icon-button menu-toggle"
+          aria-label="Open menu"
+          aria-expanded="false"
+        >
+          <span></span><span></span>
+        </button>
+        <a href="index.html" class="brand" aria-label="Jewlfy home"
+          ><img src="public/images/logo.svg" alt="Jewlfy"
+        /></a>
+        <nav class="main-nav" aria-label="Main navigation">
+          <div class="nav-item">
+            <a class="active" href="index.html">Home</a
+            ><button
+              class="submenu-toggle"
+              aria-label="Open Home menu"
+              aria-expanded="false"
+            >
+              ⌄
+            </button>
+            <div class="nav-dropdown">
+              <a href="index.html">Luxury Jewelry</a
+              ><a href="index.html">Diamond Store</a
+              ><a href="index.html">Handmade Jewelry</a
+              ><a href="index.html">Bridal Jewelry</a
+              ><a href="index.html">Watch Store</a
+              ><a href="index.html">Minimal Jewelry</a>
+            </div>
+          </div>
+          <div class="nav-item">
+            <a href="shop.html">Shop</a
+            ><button
+              class="submenu-toggle"
+              aria-label="Open Shop menu"
+              aria-expanded="false"
+            >
+              ⌄
+            </button>
+            <div class="nav-dropdown">
+              <div class="menu-group">
+                <strong>Shop Types</strong
+                ><a href="#products">List Categories</a
+                ><a href="shop.html">Standard List</a
+                ><a href="#products">Left Sidebar</a
+                ><a href="#products">Right Sidebar</a
+                ><a href="#products">Shop Banner</a
+                ><a href="#products">Shop Wide List</a
+                ><a href="#products">Infinite Scrolling</a>
+              </div>
+              <div class="menu-group">
+                <strong>Shop Layouts</strong><a href="#products">List View</a
+                ><a href="#products">Two Columns</a
+                ><a href="#products">Three Columns</a
+                ><a href="#products">Four Columns</a
+                ><a href="#products">Five Columns</a
+                ><a href="#products">Six Columns</a>
+              </div>
+              <div class="menu-group">
+                <strong>Shop Pages</strong><a href="#footer">My Account</a
+                ><a href="#footer">Cart</a><a href="#footer">Checkout</a
+                ><a href="#footer">Wishlist</a
+                ><a href="#footer">Order Tracking</a>
+              </div>
+              <div class="menu-promo">
+                <strong>Special Offer<br />Seal upto 30% off</strong
+                ><a href="#products">Shop Now</a>
+              </div>
+            </div>
+          </div>
+          <div class="nav-item">
+            <a href="index.html#featured">Products</a
+            ><button
+              class="submenu-toggle"
+              aria-label="Open Products menu"
+              aria-expanded="false"
+            >
+              ⌄
+            </button>
+            <div class="nav-dropdown">
+              <a href="index.html#featured">Product Default</a
+              ><a href="index.html#featured">Group Products</a
+              ><a href="index.html#featured">Vertical Thumbnail</a
+              ><a href="index.html#featured">Horizontal Thumbnail</a
+              ><a href="index.html#featured">Thumbnail Gallery</a
+              ><a href="index.html#featured">Sticky Details</a
+              ><a href="index.html#featured">Video Thumbnail</a>
+            </div>
+          </div>
+          <div class="nav-item">
+            <a href="index.html#story">Pages</a
+            ><button
+              class="submenu-toggle"
+              aria-label="Open Pages menu"
+              aria-expanded="false"
+            >
+              ⌄
+            </button>
+            <div class="nav-dropdown">
+              <a href="index.html#story">About Us</a
+              ><a href="#footer">Our Team</a><a href="#footer">FAQ</a
+              ><a href="#footer">Login</a><a href="#footer">Register</a
+              ><a href="#footer">Password Reset</a
+              ><a href="#footer">Order State</a
+              ><a href="#footer">Store Location</a
+              ><a href="#footer">Privacy Policy</a
+              ><a href="#footer">Terms &amp; Conditions</a
+              ><a href="#footer">Coming Soon</a><a href="#footer">Error 404</a>
+            </div>
+          </div>
+          <div class="nav-item">
+            <a href="index.html#journal">Blog</a
+            ><button
+              class="submenu-toggle"
+              aria-label="Open Blog menu"
+              aria-expanded="false"
+            >
+              ⌄
+            </button>
+            <div class="nav-dropdown">
+              <a href="index.html#journal">Blog Grid</a
+              ><a href="index.html#journal">Blog List</a
+              ><a href="index.html#journal">Blog Left Sidebar</a
+              ><a href="index.html#journal">Blog Right Sidebar</a
+              ><a href="index.html#journal">Blog Modern</a
+              ><a href="index.html#journal">Blog Details</a>
+            </div>
+          </div>
+          <div class="nav-item nav-contact">
+            <a href="#footer">Contact Us</a>
+          </div>
+        </nav>
+        <div class="header-actions">
+          <button class="icon-button search-toggle" aria-label="Search">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="10.8" cy="10.8" r="6.8" />
+              <path d="m16 16 5 5" />
+            </svg></button
+          ><a class="icon-button cart-trigger" href="#footer" aria-label="Cart"
+            ><svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M3 4h2l2.2 11.2a2 2 0 0 0 2 1.6h8.7a2 2 0 0 0 1.9-1.5L22 8H6"
+              />
+              <circle cx="10" cy="21" r="1" />
+              <circle cx="18" cy="21" r="1" /></svg
+            ><i class="count cart-count">0</i></a
+          ><button class="icon-button wishlist-trigger" aria-label="Wishlist">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M20.8 8.8c0 5.2-8.8 11-8.8 11s-8.8-5.8-8.8-11a4.6 4.6 0 0 1 8.8-1.9 4.6 4.6 0 0 1 8.8 1.9Z"
+              /></svg
+            ><i class="count wish-count">0</i></button
+          ><a
+            class="icon-button account-trigger"
+            href="#footer"
+            aria-label="My account"
+            ><svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="7" r="4" />
+              <path d="M4 22v-2a8 8 0 0 1 16 0v2" /></svg
+          ></a>
+        </div>
+      </div>
+      <div class="search-panel">
+        <form id="search-form">
+          <input
+            type="search"
+            placeholder="Search jewelry…"
+            aria-label="Search jewelry"
+          /><button>Search</button>
+        </form>
+      </div>
+    </header>
+    <main>
+      <section class="shop-page-heading">
+        <div class="shop-container">
+          <h1>Shop</h1>
+          <nav class="breadcrumbs" aria-label="Breadcrumb">
+            <a href="index.html">Home</a><span>/</span
+            ><a href="shop.html">Shop</a><span>/</span
+            ><span>Standard List</span>
+          </nav>
+        </div>
+      </section>
+      <section class="shop-main shop-container" id="products">
+        <div class="shop-toolbar">
+          <div class="shop-tools-left">
+            <button class="filters-trigger" aria-expanded="false">
+              <svg viewBox="0 0 20 20" aria-hidden="true">
+                <path d="M3 4h14l-5.5 6v5l-3 1v-6z" /></svg
+              >Filters</button
+            ><span class="result-count">Showing 1–16 of 64 results</span>
+          </div>
+          <label class="sort-control"
+            ><span class="sr-only">Sort products</span
+            ><select id="sort-products">
+              <option value="default">Default Sorting</option>
+              <option value="popular">Sort by popularity</option>
+              <option value="rating">Sort by average rating</option>
+              <option value="latest">Sort by latest</option>
+              <option value="low">Sort by price: low to high</option>
+              <option value="high">Sort by price: high to low</option></select
+            ><span aria-hidden="true">⌄</span></label
+          >
+        </div>
+        <div
+          class="shop-product-grid"
+          id="product-grid"
+          aria-live="polite"
+        ></div>
+        <nav class="pagination" aria-label="Shop pagination">
+          <button class="page-arrow prev-page" aria-label="Previous page">
+            ‹</button
+          ><button class="page-number active" data-page="1">01</button
+          ><button class="page-number" data-page="2">02</button
+          ><button class="page-number" data-page="3">03</button
+          ><button class="page-number" data-page="4">04</button
+          ><button class="page-arrow next-page" aria-label="Next page">
+            ›
+          </button>
+        </nav>
+      </section>
+      <section class="shop-newsletter">
+        <div class="shop-newsletter-inner">
+          <div class="newsletter-head">
+            <p class="eyebrow">A little sparkle in your inbox</p>
+            <h2>Receive 10% off<br />your first jewel</h2>
+          </div>
+          <form id="shop-newsletter-form">
+            <p>
+              Subscribe to the Jewlfy edit — minimal emails, private sales, and
+              first looks at our minimal drops.
+            </p>
+            <div class="shop-email-row">
+              <input
+                type="email"
+                placeholder="Your email address"
+                aria-label="Your email address"
+                required
+              /><button type="submit" aria-label="Subscribe">→</button>
+            </div>
+            <small>We respect your privacy. Unsubscribe anytime.</small>
+          </form>
+        </div>
+      </section>
+    </main>
+    <footer class="shop-footer" id="footer">
+      <div class="shop-footer-grid shop-container">
+        <div class="footer-about">
+          <a href="index.html"
+            ><img src="public/images/logo2.svg" alt="Jewlfy"
+          /></a>
+          <p>
+            Heirloom-quality jewelry crafted with intention. Each gem tells a
+            story, each setting is a promise.
+          </p>
+          <h3>Join Us</h3>
+          <div class="footer-social">
+            <a href="#footer" aria-label="Facebook">f</a
+            ><a href="#footer" aria-label="LinkedIn">in</a
+            ><a href="#footer" aria-label="Instagram">◎</a>
+          </div>
+        </div>
+        <div>
+          <h3>Discover</h3>
+          <a href="shop.html">New Arrivals</a><a href="shop.html">Bestsellers</a
+          ><a href="shop.html">Engagement Rings</a
+          ><a href="shop.html">Necklaces &amp; Pendants</a
+          ><a href="shop.html">Earrings</a><a href="shop.html">Gift Cards</a>
+        </div>
+        <div>
+          <h3>About</h3>
+          <a href="index.html#story">About Us</a><a href="#footer">FAQ</a
+          ><a href="#footer">Our Producers</a
+          ><a href="#footer">Store Location</a
+          ><a href="#footer">Terms &amp; Conditions</a
+          ><a href="#footer">Privacy Policy</a>
+        </div>
+        <div>
+          <h3>Contact Us</h3>
+          <p><b>Address:</b> 2525 Jefferson Street<br />Portsmouth, VA 66707</p>
+          <p><b>Phone:</b> <a href="tel:+15554548899">+1 555 454 8899</a></p>
+          <p>
+            <b>Email:</b> <a href="mailto:info@jewlfy.com">info@jewlfy.com</a>
+          </p>
+          <p><b>Opening:</b> Mon - Sat 9:00 AM - 8:00 PM</p>
+        </div>
+      </div>
+      <div class="shop-footer-bottom">
+        <div class="shop-container">
+          <span
+            >©&nbsp; 2026 &nbsp;Jewlfy. All rights reserved by
+            <a href="#footer">Laralink</a></span
+          ><img
+            src="public/images/shop/payment_logo.png"
+            alt="Accepted payment methods"
+          />
+        </div>
+      </div>
+    </footer>
+    <button class="shop-scroll-top" aria-label="Scroll to top">↑</button>
+    <div class="filter-overlay" aria-hidden="true"></div>
+    <aside
+      class="filter-drawer"
+      id="productFilterSidebar"
+      aria-label="Product filters"
+      aria-hidden="true"
+    >
+      <div class="drawer-heading">
+        <h2>Filters</h2>
+        <button class="filter-close" aria-label="Close filters">×</button>
+      </div>
+      <div class="filter-content">
+        <section class="filter-group">
+          <h3>Category</h3>
+          <label
+            ><input type="checkbox" name="category" value="all" checked /><span
+              >All Jewelry <small>(64)</small></span
+            ></label
+          ><label
+            ><input type="checkbox" name="category" value="Rings" /><span
+              >Rings <small>(18)</small></span
+            ></label
+          ><label
+            ><input type="checkbox" name="category" value="Necklaces" /><span
+              >Necklaces <small>(15)</small></span
+            ></label
+          ><label
+            ><input type="checkbox" name="category" value="Pendants" /><span
+              >Pendants <small>(06)</small></span
+            ></label
+          ><label
+            ><input type="checkbox" name="category" value="Earrings" /><span
+              >Earrings <small>(19)</small></span
+            ></label
+          ><label
+            ><input type="checkbox" name="category" value="Bracelets" /><span
+              >Bracelets <small>(25)</small></span
+            ></label
+          ><label
+            ><input type="checkbox" name="category" value="Bangles" /><span
+              >Bangles <small>(07)</small></span
+            ></label
+          ><label
+            ><input type="checkbox" name="category" value="Accessories" /><span
+              >Accessories <small>(16)</small></span
+            ></label
+          >
+        </section>
+        <section class="filter-group">
+          <h3>Material</h3>
+          <label
+            ><input type="checkbox" name="material" value="Yellow Gold" /><span
+              >Yellow Gold</span
+            ></label
+          ><label
+            ><input type="checkbox" name="material" value="Rose Gold" /><span
+              >Rose Gold</span
+            ></label
+          ><label
+            ><input type="checkbox" name="material" value="Platinum" /><span
+              >Platinum</span
+            ></label
+          ><label
+            ><input
+              type="checkbox"
+              name="material"
+              value="Sterling Silver"
+            /><span>Sterling Silver</span></label
+          >
+        </section>
+        <section class="filter-group price-filter">
+          <h3>Price Range</h3>
+          <div class="range-values">
+            <span>$<b id="min-price-label">10</b></span
+            ><span>$<b id="max-price-label">2,000</b></span>
+          </div>
+          <div class="range-inputs">
+            <input
+              id="min-price"
+              type="range"
+              min="10"
+              max="2000"
+              step="10"
+              value="10"
+              aria-label="Minimum price"
+            /><input
+              id="max-price"
+              type="range"
+              min="10"
+              max="2000"
+              step="10"
+              value="2000"
+              aria-label="Maximum price"
+            />
+          </div>
+          <button class="apply-filters">Apply</button>
+        </section>
+        <section class="filter-group">
+          <h3>Availability</h3>
+          <label
+            ><input type="checkbox" name="availability" value="in" /><span
+              >In stock</span
+            ></label
+          ><label
+            ><input type="checkbox" name="availability" value="out" /><span
+              >Out of stock</span
+            ></label
+          >
+        </section>
+        <section class="filter-group">
+          <h3>Color</h3>
+          <label
+            ><input type="checkbox" name="color" value="Black" /><span
+              ><i class="color-dot black"></i>Black</span
+            ></label
+          ><label
+            ><input type="checkbox" name="color" value="Blue" /><span
+              ><i class="color-dot blue"></i>Blue</span
+            ></label
+          ><label
+            ><input type="checkbox" name="color" value="Brown" /><span
+              ><i class="color-dot brown"></i>Brown</span
+            ></label
+          ><label
+            ><input type="checkbox" name="color" value="Green" /><span
+              ><i class="color-dot green"></i>Green</span
+            ></label
+          ><label
+            ><input type="checkbox" name="color" value="White" /><span
+              ><i class="color-dot white"></i>White</span
+            ></label
+          ><label
+            ><input type="checkbox" name="color" value="Yellow" /><span
+              ><i class="color-dot yellow"></i>Yellow</span
+            ></label
+          ><label
+            ><input type="checkbox" name="color" value="Purple" /><span
+              ><i class="color-dot purple"></i>Purple</span
+            ></label
+          >
+        </section>
+        <section class="filter-group">
+          <h3>Rating</h3>
+          <label
+            ><input type="checkbox" name="rating" value="5" /><span
+              ><b class="rating-stars">★★★★★</b> 5 Star</span
+            ></label
+          ><label
+            ><input type="checkbox" name="rating" value="4" /><span
+              ><b class="rating-stars">★★★★☆</b> 4 Star</span
+            ></label
+          ><label
+            ><input type="checkbox" name="rating" value="3" /><span
+              ><b class="rating-stars">★★★☆☆</b> 3 Star</span
+            ></label
+          ><label
+            ><input type="checkbox" name="rating" value="2" /><span
+              ><b class="rating-stars">★★☆☆☆</b> 2 Star</span
+            ></label
+          ><label
+            ><input type="checkbox" name="rating" value="1" /><span
+              ><b class="rating-stars">★☆☆☆☆</b> 1 Star</span
+            ></label
+          >
+        </section>
+      </div>
+    </aside>
+    <div class="toast" role="status" aria-live="polite"></div>
+    <script src="shop.js"></script>
+  </body>
 </html>
